@@ -93,12 +93,8 @@ header{position:absolute;z-index:4;justify-content:space-between;left:max(4%,env
 .stamp{width:26%;position:absolute;right:4%;top:9%;transform:rotate(5deg)}
 .date{font:normal 11px/1.5 Song,serif;letter-spacing:.12em;color:#82543b}
 .paper h2{font-size:clamp(20px,5.8vw,26px);color:#9f2e29;letter-spacing:.04em;line-height:1.5;margin:12px 0 24px}
-#report p+p{margin-top:.85em}
-.signature{text-align:right;font-size:.8em;color:#855b48}
-.data{display:flex;margin:15px 0;justify-content:space-evenly;padding:.8em 0 .5em;border-top:1px dashed #b99a72;border-bottom:1px dashed #b99a72;font-size:.81em;text-align:center}
-.data div{flex:1}
-.data div+div{border-left:1px solid #d7b98d}
-.data strong{display:block;font:normal 1.78em/1.4 Georgia,serif;color:#a02c28}
+.forecast-lines{font-size:clamp(15px,4.4vw,18px);line-height:2.05;letter-spacing:.025em;padding:13px 0 15px;border-block:1px dashed #b99a72}
+#report .stamp{top:44px}
 #dialog .main{box-shadow:0 3px 10px #93372330,inset 0 0 0 3px #941e20,inset 0 0 0 4px #eabe7780;height:48px;font-size:16px;margin-top:22px;gap:6px;padding:0 1.6em}
 #coupon .paper{text-align:center}
 #mini{width:114px;display:block;margin:16px auto 0;filter:drop-shadow(0 5px 8px #6731144d)}
@@ -140,7 +136,6 @@ header{position:absolute;z-index:4;justify-content:space-between;left:max(4%,env
   .actions{bottom:max(2.4%,env(safe-area-inset-bottom))}
   .paper{line-height:1.61;padding-top:24px;padding-bottom:20px}
   #dialog .main{margin-top:15px;height:45px}
-  .data{margin:11px 0}
   #report h2{margin-bottom:18px}
 }
 @media(max-aspect-ratio:4/5) and (max-height:745px){
@@ -172,13 +167,10 @@ header{position:absolute;z-index:4;justify-content:space-between;left:max(4%,env
 #stage.build .topper{transition:none}
 #stage.build #presents{animation:arrive 1.85s both}
 @keyframes arrive{0%,39%{opacity:0;transform:translateY(9px)}100%{opacity:1;transform:none}}
-#report .signature{letter-spacing:0}
 #coupon .ticket{font-size:12px}
 @media(max-aspect-ratio:4/5) and (max-height:590px){
   #stage{top:51.5%}
-  #report .stamp{top:11%;right:3%}
   #report-title{font-size:19px}
-  #report p{line-height:1.53}
 }
 @media(max-height:540px) and (orientation:landscape){
   #stage{top:47%}
