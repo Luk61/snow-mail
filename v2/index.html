@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#061528">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>圣诞人工降雪计划 · 送你一场雪</title>
+  <meta name="description" content="今晚你那里下不下雪，你说了算。附赠三份树下小礼物。">
+  <meta property="og:title" content="圣诞人工降雪计划 · 送你一场雪">
+  <meta property="og:description" content="今晚你那里下不下雪，你说了算。">
+  <meta property="og:image" content="https://luk61.github.io/snow-mail/v2/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://luk61.github.io/snow-mail/v2/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="star.svg">
+  <link rel="preload" href="post.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="hans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="winter.css">
+  <script>
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      document.documentElement.classList.add('opening');
+      setTimeout(()=>document.documentElement.classList.remove('opening'),1400);
+    }
+  </script>
+  <script defer src="music.js"></script>
+  <script defer src="pine.js"></script>
+  <script defer src="snow.js"></script>
+  <script defer src="plan.js"></script>
+</head>
+<body>
+  <main id="winter">
+    <div class="sky" aria-hidden="true"></div>
+    <img id="sleigh" alt="" src="sleigh.svg" draggable="false">
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <path d="M9 23a7.3 7.3 0 1 1 .2-14.6A10 10 0 0 1 28.5 11a6.2 6.2 0 1 1-.5 12M18 16v17M11 20l14 9m-14 0 14-9M15 17l3 2 3-2m-6 15 3-2 3 2"/>
+        </svg>冬日气象台
+      </div>
+      <div class="tools">
+        <button id="camera" aria-label="收藏明信片" title="收藏明信片">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4.5 8H8l2.1-3h7.8L20 8h3.5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-19a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2Z"/><circle cx="14" cy="15" r="4.8"/><circle cx="22" cy="11" r=".45"/></svg>
+        </button>
+        <button id="music" aria-label="播放八音盒" title="播放八音盒" aria-pressed="false">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M10 20V7l12-3v13M10 11l12-3"/>
+            <g fill="currentColor" stroke="none"><ellipse cx="7" cy="20.8" rx="3.8" ry="2.85" transform="rotate(-24 7 20.8)"/><ellipse cx="19" cy="17.8" rx="3.8" ry="2.85" transform="rotate(-24 19 17.8)"/></g>
+            <g class="off"><path d="M4 3L24 25" stroke="#071524" stroke-width="5"/><path d="M4 3L24 25"/></g>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <section class="title">
+      <p lang="en">Merry Christmas</p>
+      <h1><i></i>圣诞人工降雪计划<i></i></h1>
+    </section>
+    <div id="stage">
+      <div class="aura"></div>
+      <div class="shadow"></div>
+      <img class="still" src="first.webp" fetchpriority="high" alt="" draggable="false">
+      <canvas id="pine" aria-hidden="true"></canvas>
+      <div class="topper"><img alt="" src="star.svg"></div>
+      <button id="tree" aria-label="轻点变出雪花，左右滑动转树" aria-pressed="false"></button>
+      <div id="presents">
+        <button class="box" data-gift="0" aria-label="拆开红色礼物"><img alt="" src="ruby.svg"></button>
+        <button class="box" data-gift="1" aria-label="拆开金色礼物"><img alt="" src="gold.svg"></button>
+        <button class="box" data-gift="2" aria-label="拆开绿色礼物"><img alt="" src="fir.svg"></button>
+      </div>
+    </div>
+    <canvas id="weather" aria-hidden="true"></canvas>
+    <button id="wish" aria-haspopup="dialog">
+      <svg viewBox="0 0 83 52" aria-hidden="true" fill="currentColor" stroke="none">
+        <path d="M19 25Q22 36 33 38Q22 40 19 51Q17 40 5 38Q17 35 19 25M47 22l1.6 4.4L53 28l-4.4 1.6L47 34l-1.6-4.4L41 28l4.4-1.6Z"/>
+        <path d="M23 34Q47 13 81 2 52 14 23 34M29 33Q48 19 67 15 49 20 29 33M19 28Q30 17 49 10 33 17 19 28"/>
+      </svg>
+      <span>许个愿</span>
+    </button>
+    <div class="actions">
+      <button id="forecast" class="main" aria-haspopup="dialog">
+        <svg viewBox="0 0 32 26" aria-hidden="true"><rect x="1.8" y="3.4" width="28.4" height="19.7" rx="2.2"/><path d="M2.5 5l13.5 10L29.5 5M3 22l9.4-9.4M29 22l-9.4-9.4"/><circle cx="16" cy="14.6" r="3" fill="#ffde9d" stroke="#9d2425"/></svg>
+        <span>拆开圣诞预报</span>
+      </button>
+      <div id="hint">轻点礼物拆开 <b>·</b> 左右滑动转树</div>
+    </div>
+  </main>
+  <div id="veil" hidden>
+    <div id="dialog" role="dialog" aria-modal="true" aria-labelledby="report-title" tabindex="-1">
+      <button id="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      <section id="report" hidden>
+        <div class="paper">
+          <img class="stamp" src="stamp.svg" alt="雪人邮票">
+          <p class="date">冬日气象台　·　12 月 25 日</p>
+          <h2 id="report-title">圣诞特别天气预报</h2>
+          <p>嗨，圣诞快乐呀！<br>预计今晚，你所在的局部地区<br>将迎来一场大雪。</p>
+          <div class="data">
+            <div>开心概率<strong>100%</strong></div><div>好运概率<strong>100%</strong></div><div>烦恼概率<strong>0%</strong></div>
+          </div>
+          <p>收到奶茶的概率嘛……<br>取决于你什么时候有空。</p>
+          <p>这场雪由我亲自安排。<br>要是嫌雪小，按下面的按钮找我！</p>
+          <p class="signature">—— 一位偶尔不太正经的气象工作者</p>
+          <button id="apply" class="main">申请人工增雪 <span aria-hidden="true">❄</span></button>
+        </div>
+      </section>
+      <section id="coupon" hidden>
+        <div class="paper">
+          <p class="date">冬日气象台　·　圣诞限定</p>
+          <img id="mini" alt="">
+          <h2 id="coupon-title"></h2>
+          <p id="coupon-copy"></p>
+          <div class="perforation"></div>
+          <div class="ticket"><span id="serial"></span><span>凭此券兑现</span></div>
+          <button id="keep" class="main">收下礼物</button>
+        </div>
+      </section>
+      <section id="writing" hidden>
+        <div class="paper">
+          <div class="date">冬日气象台　·　流星来访</div>
+          <h2 id="writing-title">许一个圣诞愿望</h2>
+          <form id="wishbox">
+            <textarea id="words" maxlength="80" aria-label="你的愿望" placeholder="希望明年的这个时候……" autocomplete="off" spellcheck="false" required></textarea>
+            <p class="note" id="privacy">愿望只留在这个浏览器里，不会发给任何人。</p>
+            <button class="main" id="send" type="submit">让愿望飞上天 <span aria-hidden="true">✦</span></button>
+            <button id="erase" type="button" hidden>删除我的愿望</button>
+          </form>
+        </div>
+      </section>
+      <section id="souvenir" hidden>
+        <h2 id="souvenir-title" class="sr">圣诞明信片</h2>
+        <img id="photo" alt="冬日气象台寄出的圣诞明信片，祝你今天开心，明天也开心。">
+        <p>长按图片保存，或<a id="download" download="送你一场圣诞雪.jpg">下载明信片</a></p>
+      </section>
+    </div>
+  </div>
+  <div role="status" id="toast"></div>
+</body>
+</html>

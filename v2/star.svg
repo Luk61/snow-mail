@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+ <defs>
+   <linearGradient id="face" x1=".3" y1="0" x2=".6" y2=".95" gradientUnits="objectBoundingBox">
+    <stop stop-color="#fff"/><stop offset=".28" stop-color="#fffcd2"/><stop offset=".54" stop-color="#ffe28f"/><stop offset=".83" stop-color="#ffa729"/><stop offset="1" stop-color="#fffad4"/>
+   </linearGradient>
+   <linearGradient id="fold" x1="0" y1="0" x2=".84" y2=".42">
+    <stop stop-color="#fffaaf"/><stop offset=".6" stop-color="#ffb420"/><stop offset="1" stop-color="#fff3a6"/>
+   </linearGradient>
+   <g id="tip" stroke="#fff4c5" stroke-width="1.3" stroke-linejoin="round">
+    <path d="M100 100 77 68 100 4Z" fill="url(#face)"/>
+    <path d="M100 100 123 68 100 4Z" fill="url(#fold)"/>
+   </g>
+ </defs>
+ <use href="#tip"/><use href="#tip" transform="rotate(72 100 100)"/><use href="#tip" transform="rotate(144 100 100)"/><use href="#tip" transform="rotate(216 100 100)"/><use href="#tip" transform="rotate(288 100 100)"/>
+</svg>
