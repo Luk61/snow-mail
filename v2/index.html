@@ -10,7 +10,7 @@
   <meta name="description" content="今晚你那里下不下雪，你说了算。附赠三份树下小礼物。">
   <meta property="og:title" content="圣诞人工降雪计划 · 送你一场雪">
   <meta property="og:description" content="今晚你那里下不下雪，你说了算。">
-  <meta property="og:image" content="https://luk61.github.io/snow-mail/v2/cover.jpg">
+  <meta property="og:image" content="https://luk61.github.io/snow-mail/v2/cover.jpg?v=polar1">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://luk61.github.io/snow-mail/v2/">
@@ -19,7 +19,7 @@
   <link rel="icon" href="star.svg">
   <link rel="preload" href="post.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="hans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="winter.css">
+  <link rel="stylesheet" href="winter.css?v=polar1">
   <script>
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
       document.documentElement.classList.add('opening');
@@ -28,13 +28,15 @@
   </script>
   <script defer src="music.js"></script>
   <script defer src="pine.js"></script>
-  <script defer src="snow.js"></script>
-  <script defer src="plan.js"></script>
+  <script defer src="snow.js?v=polar1"></script>
+  <script defer src="plan.js?v=polar1"></script>
 </head>
 <body>
   <main id="winter">
     <div class="sky" aria-hidden="true"></div>
-    <img id="sleigh" alt="" src="sleigh.svg" draggable="false">
+    <div id="sleigh">
+      <img alt="两只驯鹿拉着圣诞老人的雪橇飞过极光小镇" src="sleigh.svg?v=polar1" draggable="false">
+    </div>
     <header>
       <div class="logo">
         <svg viewBox="0 0 36 36" aria-hidden="true">

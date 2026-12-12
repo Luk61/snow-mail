@@ -6,7 +6,7 @@ function snowScene(of, onFlip) {
   const R=Math.random, min=Math.min, max=Math.max, sin=Math.sin, cos=Math.cos;
   const clamp=n=>min(1,max(0,n));
   let w,h,side,draw,angle=.10,speed=0,drag,last=0,t=0,dirty=true,started=false;
-  let build=1,flake=false,frost=0,storm=0,until=0,shootAt=4,sleighAt=9,slow=0;
+  let build=1,flake=false,frost=0,storm=0,until=0,shootAt=4,sleighAt=5.8,slow=0;
   let dust=[],meteors=[],snow=[],wishAt=-100,hasWish=false,busy=false;
   function sprite(c0,c1,c2){
     const s=document.createElement('canvas');s.width=s.height=48;
@@ -85,8 +85,14 @@ function snowScene(of, onFlip) {
     if(!reduce.matches){
       if(t>shootAt){meteor();shootAt=t+5+R()*9}
       if(t>sleighAt){
-        of('sleigh').classList.add('fly');
-        sleighAt=t+38+R()*14;
+        sleigh.classList.add('fly');
+        sleighAt=t+26+R()*8;
+      }
+      // A thin wake lingers at the runner as the sleigh moves out of frame.
+      if(sleigh.classList.contains('fly')){
+        const rect=sleigh.getBoundingClientRect();
+        if(rect.left>0&&rect.left<w&&R()<.82)
+          trail(rect.left,rect.top+rect.height*.9,1,.34);
       }
       for(const m of meteors){
         const life=(t-m.start)/1.37;
@@ -103,7 +109,7 @@ function snowScene(of, onFlip) {
     ctx.globalAlpha=1;
     if(hasWish){
       const age=reduce.matches?1:clamp((t-wishAt)/2.34);
-      const q=1-(1-age)**2,x=w*(.5-.33*q)+sin(age*Math.PI*2)*w*.085,y=h*(.72-.46*q);
+      const q=1-(1-age)**2,x=w*(.5-.33*q)+sin(age*Math.PI*2)*w*.085,y=h*(.72-.39*q);
       if(age<1)trail(x,y,3);
       flare(x,y,9+2*sin(t*2.7)+sin(age*Math.PI)*10);
     }
@@ -130,7 +136,7 @@ function snowScene(of, onFlip) {
       if(blizzard&&!reduce.matches){
         for(let k=0;k<8;k++)meteor(.2+k*.48);
         trail(w/2,h*.51,110,4.2);
-        sleighAt=t+7;
+        sleighAt=t+1.05;
       }
     }
     onFlip(value,!!draw);
@@ -194,7 +200,12 @@ function snowScene(of, onFlip) {
   });
   of('winter').addEventListener('pointermove',e=>trail(e.clientX,e.clientY,compact?1:3),{passive:true});
   of('winter').addEventListener('pointerdown',e=>trail(e.clientX,e.clientY,14,1.6),{passive:true});
-  of('sleigh').addEventListener('animationend',()=>of('sleigh').classList.remove('fly'));
+  const sleigh=of('sleigh');
+  function land(e){
+    if(e.animationName==='fly')sleigh.classList.remove('fly');
+  }
+  sleigh.addEventListener('animationend',land);
+  sleigh.addEventListener('animationcancel',land);
   function resume(){last=0;dirty=true}
   addEventListener('resize',resize);
   document.addEventListener('visibilitychange',resume);

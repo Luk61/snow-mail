@@ -1,26 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 440 135" fill="#112438" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1040" height="244" viewBox="-1 4 524 123" stroke-linejoin="round" stroke-linecap="round">
 <defs>
- <g id="deer">
-  <path d="M5 34q-8-10-5-11l13 6q17-6 31-1 11-6 18-21l8-1 9 5-4 6-8 1q-7 31-23 26-16 0-29-3Z"/>
-  <g fill="none" stroke="#112438">
-  <path d="M66 9Q57 3 52-10l2-6m1 12L44-8l-4-10m7 10-10-2m35 18Q66 0 67-12l6-7m-6 13-6-7" stroke-width="3"/>
-  <path d="m11 35-6 12-8 3-12 7M20 36l-1 13-6 3-5 13M46 41l13 9 9-3 5 6M51 37l18 2 10-6 5 2" stroke-width="4.5"/>
-  </g>
-  <path d="M67 12Q53 2 52 6q0 7 15 6"/>
-  <path d="M55 19l9 6" stroke="#f6cc75" stroke-width="3"/>
-  <circle cx="63" cy="28" r="2.5" fill="#ffdb8a"/>
-  <circle cx="78" cy="12" r="3.5" fill="#fd6652"/>
- </g>
+<linearGradient id="fur" x2=".12" y2="1"><stop stop-color="#ffda85"/><stop offset=".4" stop-color="#ce773e"/><stop offset=".82" stop-color="#753720"/><stop offset="1" stop-color="#422331"/></linearGradient>
+<linearGradient id="red" x2=".13" y2="1"><stop stop-color="#ff8d53"/><stop offset=".23" stop-color="#fc4336"/><stop offset=".64" stop-color="#bb1429"/><stop offset="1" stop-color="#720725"/></linearGradient>
+<linearGradient id="gold" x2=".11" y2="1"><stop stop-color="#ffeda1"/><stop offset=".4" stop-color="#d79032"/><stop offset=".66" stop-color="#fff7cc"/><stop offset="1" stop-color="#ffbc47"/></linearGradient>
+<linearGradient id="white" x2=".1" y2="1"><stop stop-color="#fff"/><stop offset=".65" stop-color="#ffecc5"/><stop offset="1" stop-color="#dfab7c"/></linearGradient>
+<radialGradient id="shine"><stop stop-color="#ffe996" stop-opacity=".95"/><stop offset=".26" stop-color="#ff8825" stop-opacity=".6"/><stop offset="1" stop-color="#ff411d" stop-opacity="0"/></radialGradient>
+<g id="deer">
+<!-- Rear legs, separated from the leading pair. -->
+<path d="M54 52Q51 63 39 66L33 78 18 88 11 86 28 73 31 58 38 48M84 58L103 68 119 64 129 72 121 73 116 69 101 75 79 65" fill="#633023" stroke="#ffc574" stroke-width="1.9"/>
+<!-- Velvet antlers and ears -->
+<g fill="none" stroke="#ffdb88" stroke-width="3.5">
+<path d="M110 32Q85 24 85 4M89 17Q77 16 72 7M80 14 73 14M95 24Q78 26 70 19M92 19 95 10M109 30Q102 12 113 2M106 20Q100 15 100 7M106 14 117 9 121 5"/>
+</g>
+<path d="M111 31Q98 20 92 27Q96 35 104 35L92 43 104 44 115 31Z" fill="#784629" stroke="#ffe9b3" stroke-width="2"/>
+<path d="M36 49Q26 47 22 37Q32 37 41 43C53 37 70 46 83 43Q91 42 100 33C105 27 115 23 121 27L134 28Q137 35 128 39L119 40Q112 47 109 54L104 55 106 58 98 60 117 55 131 43 142 44 143 48 133 49 119 62 96 68Q87 69 80 62Q68 65 54 61L36 71 19 70 5 78 1 75 16 64 31 64Z" fill="url(#fur)" stroke="#ffe19a" stroke-width="2.4"/>
+<path d="M103 41Q111 42 118 38L111 50 107 49 109 54 100 57 97 52Z" fill="url(#white)"/>
+<path d="M29 43Q39 43 43 50L38 58 38 50Z" fill="#fff2c8"/>
+<path d="M93 38Q94 49 103 53" fill="none" stroke="#a21320" stroke-width="6"/>
+<path d="M93 38Q94 49 103 53" fill="none" stroke="#ff5125" stroke-width="3"/>
+<path d="M92 40Q85 51 79 60M78 43 87 61" fill="none" stroke="url(#gold)" stroke-width="3"/>
+<circle cx="102" cy="55" r="4.2" fill="#ffe691" stroke="#b85c19"/>
+<circle cx="116" cy="31.5" r="2" fill="#231825"/>
+<circle cx="116.7" cy="30.9" r=".75" fill="#fff"/>
+<circle cx="134" cy="29" r="3.7" fill="#411726" stroke="#e4b573"/>
+<path d="M16 84 20 87M6 74 8 76M138 44 138 48M123 69 122 73" stroke="#3e1e20" stroke-width="4"/>
+<path d="M48 45Q61 44 69 47" stroke="#ffd472" fill="none" stroke-width="1.8"/>
+</g>
 </defs>
-<path d="M86 88Q175 112 202 72Q270 91 299 55Q335 74 399 44" fill="none" stroke="#ffe8ac" stroke-width="1.8"/>
-<use xlink:href="#deer" transform="translate(141 51) rotate(-3)"/>
-<use xlink:href="#deer" transform="translate(245 37) rotate(-4)"/>
-<use xlink:href="#deer" transform="translate(347 26) rotate(-2)"/>
-<path d="M37 107Q4 84 32 63l-4-9 18 6 7 11 9 25M50 96q-8-26 16-29l8-3 11 8 5 25"/>
-<path d="M69 65Q43 48 44 65L60 51Q80 39 86 58l-6 13Z" fill="#a02929"/>
-<path d="M85 56q14 27-18 31l6-15-7-10Z" fill="#ffedc8"/>
-<path d="m68 81 22 6 11-12" fill="none" stroke="#9f2527" stroke-width="8"/>
-<path d="M13 81Q56 104 101 91q13-3 10-12c23 4 1 33-12 34H47q-21 0-34-32Z" fill="#891f29" stroke="#ffcd75" stroke-width="2.6"/>
-<path d="m40 111-4 12m56-12 6 11m-85 1h106q19 0 11-14" fill="none" stroke="#ffdf98" stroke-width="3.5"/>
-<circle cx="44" cy="64" r="5" fill="#fff1d9"/>
+<!-- Double trace lines -->
+<g fill="none">
+<path d="M123 59Q198 87 294 63Q370 65 462 42M135 68Q201 108 294 66Q371 88 463 45" stroke="#4b1f1b" stroke-width="3.5"/>
+<path d="M123 59Q198 87 294 63Q370 65 462 42M135 68Q201 108 294 66Q371 88 463 45" stroke="#ffdc86" stroke-width="2"/>
+</g>
+<use xlink:href="#deer" transform="translate(194 30) rotate(-4 70 45) scale(1.1 1)"/>
+<use xlink:href="#deer" transform="translate(359 9) rotate(-3 70 45) scale(1.095 1)"/>
+<circle cx="504.5" cy="34" r="13.5" fill="url(#shine)"/><circle cx="504.5" cy="34" r="4.7" fill="#ff3625" stroke="#ffd499" stroke-width="1.3"/><circle cx="503" cy="32.5" r="1.4" fill="#fff3b7"/>
+<g transform="rotate(-6 92 78)">
+<!-- Runners, sack and parcels -->
+<path d="M44 98 39 111M115 99 125 110M72 100 72 110M8 110H152Q181 110 177 92C175 83 160 87 165 93" fill="none" stroke="url(#gold)" stroke-width="5"/>
+<path d="M14 76Q6 49 32 43L23 33 34 34 39 27 49 32 43 41Q72 39 72 81Z" fill="url(#red)" stroke="#ffd385" stroke-width="2"/>
+<path d="M31 42 44 40M22 59Q28 48 37 47" stroke="#ffcb67" stroke-width="3.1" fill="none"/>
+<g transform="rotate(-13 57 57)">
+<rect x="44" y="37" width="32" height="35" rx="2" fill="#167267" stroke="#ffdc85" stroke-width="2"/>
+<path d="M60 37V71M44 46H76" stroke="#ffd555" stroke-width="5"/>
+<path d="M60 37C38 30 52 17 60 37 63 18 76 31 60 37Z" stroke="#ffdc75" fill="none" stroke-width="3"/>
+</g>
+<path d="M72 84C64 65 66 40 90 42 107 36 120 54 126 81Z" fill="url(#red)" stroke="#ffdca2" stroke-width="2.5"/>
+<path d="M109 61Q122 68 136 52" fill="none" stroke="#ffe3b3" stroke-width="16"/>
+<path d="M109 61Q121 67 132 56" fill="none" stroke="#dd2131" stroke-width="12"/>
+<path d="M132 54Q134 46 139 48L143 45Q153 48 144 57L139 59Z" fill="#19594a" stroke="#ffdf9a" stroke-width="2"/>
+<path d="M132 52 138 59" stroke="url(#white)" stroke-width="5"/>
+<!-- Hat, face and beard -->
+<path d="M81 39Q91 28 111 33L115 42 121 45 116 51 98 60Z" fill="#ffb780" stroke="#ffe6b4" stroke-width="2"/>
+<path d="M82 34C80 45 91 46 94 41L98 48Q107 40 115 49L124 48Q132 56 121 59Q127 71 110 71L101 79 92 66Q82 68 81 56 74 55 82 34Z" fill="url(#white)" stroke="#fff6d8" stroke-width="2"/>
+<path d="M109 51Q115 52 118 49Q117 57 109 51" fill="#ae4036"/>
+<circle cx="109" cy="41" r="2.3" fill="#422034"/>
+<circle cx="116" cy="45" r="4.4" fill="#fa9269"/>
+<path d="M80 35Q93 10 66 26Q89 1 107 19L115 33Z" fill="url(#red)" stroke="#ffce85" stroke-width="2"/>
+<path d="M80 34Q98 26 114 32" stroke="url(#white)" stroke-width="10" fill="none"/>
+<circle cx="65" cy="26" r="6.7" fill="url(#white)"/>
+<!-- Crimson sleigh with gilt rim -->
+<path d="M5 55Q24 55 46 70Q63 81 123 77C145 75 160 69 146 58C175 49 173 83 141 94Q127 104 57 101Q23 100 19 78Q16 65 5 55Z" fill="url(#red)" stroke="url(#gold)" stroke-width="4"/>
+<path d="M22 69Q42 89 80 87Q139 89 155 74M42 96Q112 103 139 91" fill="none" stroke="#ffb443" stroke-width="1.8"/>
+<path d="M68 85Q80 95 87 85Q96 95 107 85M87 78 90 85 98 88 90 90 87 98 84 90 76 88 84 85Z" fill="#ffe294" stroke="#ffd874" stroke-width="1.8"/>
+</g>
 </svg>

@@ -94,7 +94,7 @@
     saved='';of('words').value='';close();scene.wish(false);toast('已清除这颗星的愿望');
   };
   function postcard(source){
-    const src=scene.flake?'crystal.jpg':'postcard.jpg';
+    const src=scene.flake?'crystal.jpg?v=polar1':'postcard.jpg?v=polar1';
     of('photo').src=src;of('download').href=src;
     of('photo').alt=scene.flake?'送你一片不会融化的雪花':'圣诞树下的礼物，祝你今天开心，明天也开心';
     show('souvenir',source);

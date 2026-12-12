@@ -12,12 +12,14 @@ svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-
 .sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
 #winter{--scene:min(66vh,122vw);--scene:min(66dvh,122vw);--h:1vh;--h:1dvh;
   position:relative;isolation:isolate;overflow:hidden;touch-action:none;
-  width:100%;height:100%;height:100dvh;background:#0b2037 url('valley.webp') center/100% 100% no-repeat;
+  width:100%;height:100%;height:100dvh;background:#0b2037 url('valley.webp?v=polar1') center/100% 100% no-repeat;
   user-select:none;-webkit-user-select:none}
 #winter:before,.sky{position:absolute;content:"";pointer-events:none;inset:0}
-#winter:before{background:linear-gradient(transparent 74%,#010c1c0d 81%,#010915bf 96%)}
-.sky{height:76%;top:2%;left:-11%;right:-11%;background:url('aurora.webp') center/100% 100% no-repeat;mix-blend-mode:screen;opacity:.38;animation:north 14s ease-in-out infinite alternate}
-@keyframes north{to{opacity:.53;transform:translate(-5%,8%) scale(1.13,1.12)}}
+#winter:before{background:linear-gradient(transparent 76%,#010c1c09 84%,#0109155e 99%)}
+
+/* The horizon stays still. A second, very soft veil of light moves above the peaks. */
+.sky{z-index:-2;height:46%;top:1%;left:-9%;right:-9%;background:url('aurora.webp') center/100% 100% no-repeat;mix-blend-mode:screen;opacity:.085;animation:north 13s ease-in-out infinite alternate}
+@keyframes north{to{opacity:.19;transform:translate(-4%,7%) scale(1.08,1.09)}}
 header,.tools,.logo,.title h1,#music,#camera,.main,#close{display:flex;align-items:center;justify-content:center}
 header{position:absolute;z-index:4;justify-content:space-between;left:max(4%,env(safe-area-inset-left));right:max(4%,env(safe-area-inset-right));top:max(3.3%,env(safe-area-inset-top))}
 .logo{color:#ffe7b9;gap:10px;font-size:clamp(14px,1.85vh,19px);letter-spacing:.2em}
@@ -41,8 +43,8 @@ header{position:absolute;z-index:4;justify-content:space-between;left:max(4%,env
 #stage.flake:not(.ready) .still{visibility:hidden}
 #stage.flake:not(.ready):after{content:"";position:absolute;inset:0;background:url('flake.webp') center/contain no-repeat;pointer-events:none;animation:turn 24s linear infinite}
 @keyframes turn{to{transform:rotate(1turn)}}
-.aura{background:radial-gradient(ellipse 48% 50% at 50% 58%,#ffc24a42,#ffad330f 64%,transparent 95%);transition:opacity .7s}
-.shadow{width:88%;height:16%;left:6%;top:85%;background:radial-gradient(ellipse,#542c0cf0,#ffcb7096 33%,transparent 72%);filter:blur(6px);transition:opacity .42s}
+.aura{opacity:.79;background:radial-gradient(ellipse 48% 50% at 50% 58%,#ffc24a42,#ffad330f 64%,transparent 95%);transition:opacity .7s}
+.shadow{width:88%;height:19%;left:6%;top:84%;background:radial-gradient(ellipse,#fff1c85e,#ffb9645e 33%,transparent 72%);filter:blur(6px);transition:opacity .42s}
 #tree{inset:1% 12% 7%;pointer-events:auto;touch-action:none;cursor:grab;border-radius:50% 50% 22% 22%}
 #tree:active{cursor:grabbing}
 .topper{width:11.4%;height:11.4%;left:44.3%;top:5%;transition:opacity .35s,transform .53s}
@@ -67,19 +69,41 @@ header{position:absolute;z-index:4;justify-content:space-between;left:max(4%,env
 #stage.flake #presents{opacity:0;transform:translateY(8px) scale(.8)}
 #stage.flake .box{pointer-events:none}
 #weather{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#sleigh{position:absolute;width:clamp(116px,22vw,320px);left:0;top:33%;opacity:0;pointer-events:none;filter:drop-shadow(0 0 8px #ffeec49c)}
-#sleigh.fly{animation:fly 8.6s linear forwards}
-@keyframes fly{0%{transform:translate(-120%,3vh) rotate(-6deg);opacity:0}14%,87%{opacity:1}51%{transform:translate(48vw,0)}100%{transform:translate(108vw,-7vh) rotate(4deg);opacity:0}}
+/* Santa stays visible between flights. The whole group passes behind the tree. */
+#sleigh{position:absolute;pointer-events:none;left:9%;top:25%;width:min(23vw,34vh,360px);--rise:4vh;--dip:17vh}
+#sleigh img{display:block;width:100%;height:auto;filter:drop-shadow(0 1px 2px #3118206b) drop-shadow(0 0 6px #ffdf9659);animation:glide 3.7s ease-in-out infinite alternate}
+#sleigh::before{content:"";position:absolute;width:52%;height:64%;right:96%;top:66%;transform:rotate(-10deg);transform-origin:right;
+  background:radial-gradient(circle at 95% 42%,#fffce4 1%,transparent 3%),
+             radial-gradient(circle at 79% 63%,#fff1bd 1%,transparent 3%),
+             radial-gradient(circle at 66% 39%,#fff0af 1%,transparent 2.4%),
+             radial-gradient(circle at 38% 60%,#ffd671 1%,transparent 2.5%),
+             radial-gradient(ellipse 75% 4% at 84% 49%,#ffe6a3bd,transparent),
+             radial-gradient(ellipse 80% 38% at 91% 50%,#ffcf6d63,transparent);
+  opacity:.6}
+#sleigh.fly{animation:fly 8.4s linear forwards}
+#sleigh.fly::before{opacity:1}
+@keyframes glide{from{transform:translateY(.38vh) rotate(-2deg)}to{transform:translateY(-.45vh) rotate(1deg)}}
+@keyframes fly{
+  0%{transform:translate(0,0);animation-timing-function:ease-in}
+  18%{transform:translate(13vw,var(--rise)) rotate(3deg) scale(.95)}
+  34%{transform:translate(40vw,var(--dip)) rotate(4deg) scale(.86)}
+  49%{transform:translate(66vw,var(--dip)) rotate(-5deg) scale(.93)}
+  61%{transform:translate(88vw,var(--rise)) rotate(-6deg);opacity:1}
+  68%{transform:translate(100vw,0);opacity:0}
+  69%{transform:translate(-160%,3vh);opacity:0}
+  76%{transform:translate(-110%,2vh);opacity:1;animation-timing-function:ease-out}
+  100%{transform:translate(0,0)}
+}
 #wish{position:absolute;top:31%;left:min(calc(50% + var(--scene)*.435),calc(100% - 85px));color:#fff2c0;filter:drop-shadow(0 0 6px #ffc95299);transform:translateX(-50%);width:88px}
-#wish svg{display:block;width:76%;margin:0 0 0 24%;fill:currentColor;stroke:none;animation:meteor 4s ease-in-out infinite}
-#wish span{font-size:clamp(13px,1.75vh,18px);letter-spacing:.13em;text-shadow:0 2px 6px #0d2d55}
+#wish svg{filter:drop-shadow(0 1px 2px #4525366b);display:block;width:76%;margin:0 0 0 24%;fill:currentColor;stroke:none;animation:meteor 4s ease-in-out infinite}
+#wish span{font-size:clamp(13px,1.75vh,18px);letter-spacing:.13em;text-shadow:0 1px 3px #142037,0 0 6px #142037}
 @keyframes meteor{50%{transform:translate(-6px,3px);opacity:.74}}
 .actions{position:absolute;bottom:max(3%,env(safe-area-inset-bottom));width:100%;text-align:center;pointer-events:none}
 .actions button{pointer-events:auto}
 .main{gap:12px;height:clamp(47px,6.4vh,64px);margin:0 auto;padding:0 2em;border-radius:42px;position:relative;color:#fff0cc;background:linear-gradient(#c33e3b,#8c2026);box-shadow:0 6px 23px #18050372,0 0 25px #f6aa4b3d,inset 0 0 0 3px #931e22,inset 0 0 0 4px #ebbd7785;border:1px solid #f7d49a;font-size:clamp(16px,2.05vh,21px);letter-spacing:.14em;transition:.22s;text-shadow:0 1px 3px #641720}
 .main svg{width:1.4em}
 .main:active{transform:scale(.96)}
-#hint{font:400 clamp(12px,1.56vh,16px)/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#eef4f9d9;letter-spacing:.11em;margin-top:1.5vh;text-shadow:0 1px 4px #001633}
+#hint{font:400 clamp(12px,1.56vh,16px)/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#fffbf4e8;letter-spacing:.11em;margin-top:1.5vh;text-shadow:0 1px 4px #001633}
 #hint b{color:#efd290;margin:0 .39em}
 #hint button{color:#ffe7b4;text-decoration:underline;text-underline-offset:4px}
 @media(hover:hover){.main:hover,.box:hover,#wish:hover{filter:brightness(1.17) drop-shadow(0 0 6px #ffde7777)}.tools button:hover{border-color:#fff3ca}}
@@ -115,7 +139,7 @@ header{position:absolute;z-index:4;justify-content:space-between;left:max(4%,env
 #toast{position:fixed;left:50%;transform:translateX(-50%) translateY(5px);pointer-events:none;opacity:0;white-space:nowrap;letter-spacing:.06em;font-size:clamp(13px,3.7vw,17px);padding:9px 16px;bottom:23%;background:#07172ad9;color:#fff1cf;border:1px solid #ecc57c70;border-radius:28px;z-index:9;transition:.32s}
 #toast.show{opacity:1;transform:translateX(-50%)}
 @media (max-aspect-ratio:4/5){
-  #winter{background-image:url('north.webp');--scene:min(62vh,124vw);--scene:min(62dvh,124vw)}
+  #winter{background-image:url('north.webp?v=polar1');--scene:min(61vh,119vw);--scene:min(61dvh,119vw)}
   header{left:5.2vw;right:5.2vw;top:max(2.2%,env(safe-area-inset-top))}
   .logo{font-size:13px;gap:8px}
   .tools{gap:10px}
@@ -123,7 +147,9 @@ header{position:absolute;z-index:4;justify-content:space-between;left:max(4%,env
   .title{top:10%}
   .title p{font-size:min(12.9vw,8vh)}
   .title h1{font-size:clamp(13px,3.85vw,20px);margin-top:.25em}
-  #stage{top:51.5%}
+  #stage{top:52.3%}
+  .sky{height:53%;top:8%}
+  #sleigh{left:5.5%;top:23.7%;width:min(38vw,20vh);--rise:-1.1vh;--dip:-1.65vh}
   #wish{top:29%;left:86%;width:76px}
   #wish svg{width:66%}
   .actions{bottom:max(3.7%,env(safe-area-inset-bottom))}
@@ -161,8 +187,7 @@ header{position:absolute;z-index:4;justify-content:space-between;left:max(4%,env
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important}
 }
-#winter:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 51%,#061a39c9,transparent 71%);opacity:0;transition:opacity 1s}
-.sky{z-index:-2}
+#winter:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 51%,#071946df,#0b1c4a88 48%,transparent 83%);opacity:0;transition:opacity 1s}
 #winter.crystal:after{opacity:1}
 #stage.build .topper{transition:none}
 #stage.build #presents{animation:arrive 1.85s both}
@@ -173,6 +198,7 @@ header{position:absolute;z-index:4;justify-content:space-between;left:max(4%,env
   #report-title{font-size:19px}
 }
 @media(max-height:540px) and (orientation:landscape){
+  #sleigh{top:22%;--dip:22vh}
   #stage{top:47%}
   #forecast{height:36px}
   #hint{margin-top:3px}
@@ -182,7 +208,7 @@ header{position:absolute;z-index:4;justify-content:space-between;left:max(4%,env
 }
 
 .opening .topper,.opening .still,.opening #presents{opacity:0}
-#winter[inert] #sleigh,#winter[inert] .sky{animation-play-state:paused}
+#winter[inert] #sleigh,#winter[inert] #sleigh img,#winter[inert] .sky{animation-play-state:paused}
 @media(max-height:350px) and (orientation:landscape){
   #stage{top:46%}
   #winter{--scene:60dvh}
