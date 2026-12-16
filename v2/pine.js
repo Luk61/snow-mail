@@ -1,5 +1,5 @@
 // A small evergreen renderer. World units are fractions of the square viewport.
-function makePine(canvas, compact=false) {
+async function makePine(canvas, compact=false) {
   const gl = canvas.getContext('webgl', {alpha:true,antialias:true,premultipliedAlpha:true});
   if (!gl) return null;
   const sin=Math.sin, cos=Math.cos, pi=Math.PI, tau=pi*2;
@@ -20,24 +20,20 @@ function makePine(canvas, compact=false) {
       p.y+=p.z*.091;
       p.xy*=1.+.095*p.z;
       float i=target.z;
-      float q=smoothstep(.0,1.,magic*1.24-i*.24);
-      float burst=sin(q*3.141593);
+      float q=0.;
       float phase=55.*i+time*.19;
-      float flutter=sin(phase*3.4+time*1.7);
-      float spin=angle*.36+time*.035;
-      vec2 flake=mat2(cos(spin),-sin(spin),sin(spin),cos(spin))*target.xy;
-      vec2 scatter=vec2(sin(phase),cos(phase))*(.09+.39*fract(i*41.3));
-      p.xy=mix(p.xy,flake*.91,q)+burst*scatter;
-      p.z=mix(p.z,.2+.04*flutter,q);
-      // Gold points spiral into place from the outside in.
-      float build=smoothstep(0.,1.,arrival*1.64-i*.64);
-      float helix=phase+2.9*build;
-      if(props.y>3.5) {
-        p.xy=mix(vec2(cos(helix),sin(helix))*(.22+.44*fract(i*34.2)),p.xy,build);
+      float flutter=0.;
+      if(magic>0. || props.y>3.5) flutter=sin(phase*3.4+time*1.7);
+      // The needles only need the tree-to-crystal transform during the transition.
+      if(magic>0.) {
+        q=smoothstep(.0,1.,magic*1.24-i*.24);
+        float spin=angle*.36+time*.035;
+        vec2 flake=mat2(cos(spin),-sin(spin),sin(spin),cos(spin))*target.xy;
+        vec2 scatter=vec2(sin(phase),cos(phase))*(.09+.39*fract(i*41.3));
+        p.xy=mix(p.xy,flake*.91,q)+sin(q*3.141593)*scatter;
+        p.z=mix(p.z,.2+.04*flutter,q);
       }
-      gl_Position=vec4(p.x*2.,-p.y*2.,-p.z,1.);
       type=props.y;
-      float f=.80+.20*flutter;
       alpha=1.;
       float d=props.x;
       rgb=tint;
@@ -48,13 +44,20 @@ function makePine(canvas, compact=false) {
         d*=1.+p.z*.35;
         alpha=(1.-smoothstep(.0,.52,magic))*smoothstep(.47,.94,arrival);
       } else {
-        float flicker=type>5.5 ? pow(f,4.) : f;
+        float f=.80+.20*flutter;
+        float flicker=type>5.5 ? f*f*f*f : f;
         d*=.84+.21*flicker+pulse*.18;
         rgb*=.69+.4*flicker+pulse*.32;
-        rgb=mix(vec3(1.,.76,.32),rgb,build);
+        if(arrival<1.) {
+          float build=smoothstep(0.,1.,arrival*1.64-i*.64);
+          float helix=phase+2.9*build;
+          p.xy=mix(vec2(cos(helix),sin(helix))*(.22+.44*fract(i*34.2)),p.xy,build);
+          rgb=mix(vec3(1.,.76,.32),rgb,build);
+        }
         rgb=mix(rgb, mix(vec3(.98,.76,.34),vec3(.77,.94,1.),step(.18,i))*(.82+.18*flutter),q);
         d=mix(d,(type>4.5?.030:.0053)*(.74+i*.6),q);
       }
+      gl_Position=vec4(p.x*2.,-p.y*2.,-p.z,1.);
       gl_PointSize=max(1.,d*size);
     }`;
   const fs=`
@@ -101,26 +104,30 @@ function makePine(canvas, compact=false) {
     const shader=gl.createShader(kind);
     gl.shaderSource(shader,source);
     gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
     gl.attachShader(prog,shader);
+    gl.deleteShader(shader);
   }
   attach(gl.VERTEX_SHADER,vs); attach(gl.FRAGMENT_SHADER,fs);
   gl.linkProgram(prog);
-  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
-  gl.useProgram(prog);
-  const loc={};
-  for(const name of ['angle','time','size','magic','arrival','pulse'])loc[name]=gl.getUniformLocation(prog,name);
+  // Let the GPU compile while building the tree in short, interruptible batches.
+  const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+  let deadline=performance.now()+6;
   // Write directly into a typed buffer to keep peak memory down on phones.
-  const leaves=new Float32Array((compact?235000:400000)*11), ornaments=[], lights=[];
+  const vertices=new Float32Array((compact?235000:400000)*11), ornaments=[], lights=[];
   let cursor=0;
+  function needle(x,y,z,r,g,b,seed){
+    vertices[cursor]=x;vertices[cursor+1]=y;vertices[cursor+2]=z;
+    vertices[cursor+3]=r;vertices[cursor+4]=g;vertices[cursor+5]=b;
+    // The remaining type and target.xy fields are zero-initialized.
+    vertices[cursor+6]=1;vertices[cursor+10]=seed;cursor+=11;
+  }
   // Each spray of needles separates as a unit to avoid stretched triangles.
   function blade(x,y,z,dx,dy,dz,width,col,seed){
     const len=Math.sqrt(dx*dx+dy*dy+dz*dz)||1;
     const a=width*dz/len,b=width*dx/len;
-    leaves.set([x-a,y+width*.58,z+b,...col,1,0,0,0,seed,
-      x+a,y-width*.58,z-b,...col,1,0,0,0,seed,
-      x+dx,y+dy,z+dz,col[0]*1.45,col[1]*1.3,col[2]*1.26,1,0,0,0,seed],cursor);
-    cursor+=33;
+    needle(x-a,y+width*.58,z+b,col[0],col[1],col[2],seed);
+    needle(x+a,y-width*.58,z-b,col[0],col[1],col[2],seed);
+    needle(x+dx,y+dy,z+dz,col[0]*1.45,col[1]*1.3,col[2]*1.26,seed);
   }
   const top=-.368, height=.778;
   const radius=t=>.007+.304*Math.pow(t,.98);
@@ -162,6 +169,11 @@ function makePine(canvas, compact=false) {
     }
   }
   for(let layer=0;layer<15;layer++){
+    if(performance.now()>=deadline){
+      await nextFrame();
+      if(gl.isContextLost())return null;
+      deadline=performance.now()+6;
+    }
     let n=7+layer*1.64|0;
     for(let i=0;i<n;i++)branch(i*tau/n+layer*2.4+jitter()*.13,.071+layer*.064+jitter()*.017,.87+rnd()*.19,false);
     for(let i=0;i<n*.74;i++)branch(i*2.404+layer,.061+layer*.064+jitter()*.015,.47+rnd()*.35,true);
@@ -248,11 +260,17 @@ function makePine(canvas, compact=false) {
     put(p,rnd()>.4?white:gold,.001+rnd()*.004,4);
     if(j%9===0)put(p,gold,.036+rnd()*.041,6);
   }
+  if(performance.now()>=deadline)await nextFrame();
+  if(gl.isContextLost())return null;
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  const loc={};
+  for(const name of ['angle','time','size','magic','arrival','pulse'])loc[name]=gl.getUniformLocation(prog,name);
   const buffer=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
-  const whole=new Float32Array(cursor+ornaments.length+lights.length);
-  whole.set(leaves.subarray(0,cursor));whole.set(ornaments,cursor);whole.set(lights,cursor+ornaments.length);
-  gl.bufferData(gl.ARRAY_BUFFER,whole,gl.STATIC_DRAW);
+  vertices.set(ornaments,cursor);
+  vertices.set(lights,cursor+ornaments.length);
+  gl.bufferData(gl.ARRAY_BUFFER,vertices.subarray(0,cursor+ornaments.length+lights.length),gl.STATIC_DRAW);
   for(const [attr,dim,off] of [['pos',3,0],['tint',3,3],['props',2,6],['target',3,8]]){
     const idx=gl.getAttribLocation(prog,attr);
     gl.enableVertexAttribArray(idx);gl.vertexAttribPointer(idx,dim,gl.FLOAT,false,44,4*off);
@@ -268,8 +286,8 @@ function makePine(canvas, compact=false) {
     gl.depthMask(true);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-    if(magic<.45)gl.drawArrays(gl.TRIANGLES,0,a);
-    if(magic<.52)gl.drawArrays(gl.POINTS,a,b);
+    if(arrival>.23 && magic<.45)gl.drawArrays(gl.TRIANGLES,0,a);
+    if(arrival>.47 && magic<.52)gl.drawArrays(gl.POINTS,a,b);
     gl.depthMask(false);
     gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
     gl.drawArrays(gl.POINTS,a+b,c);

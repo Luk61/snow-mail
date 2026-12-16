@@ -18,8 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="star.svg">
   <link rel="preload" href="post.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="hans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="winter.css?v=polar1">
+  <link rel="preload" href="hans.woff2?v=snow2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="winter.css?v=snow2">
   <script>
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
       document.documentElement.classList.add('opening');
@@ -27,9 +27,9 @@
     }
   </script>
   <script defer src="music.js"></script>
-  <script defer src="pine.js"></script>
-  <script defer src="snow.js?v=polar1"></script>
-  <script defer src="plan.js?v=polar1"></script>
+  <script defer src="pine.js?v=snow2"></script>
+  <script defer src="snow.js?v=snow2"></script>
+  <script defer src="plan.js?v=snow2"></script>
 </head>
 <body>
   <main id="winter">
@@ -103,11 +103,11 @@
       <section id="coupon" hidden>
         <div class="paper">
           <p class="date">冬日气象台　·　圣诞限定</p>
-          <img id="mini" alt="">
+          <img id="mini" width="180" height="112" alt="">
           <h2 id="coupon-title"></h2>
           <p id="coupon-copy"></p>
           <div class="perforation"></div>
-          <div class="ticket"><span id="serial"></span><span>凭此券兑现</span></div>
+          <div class="ticket"><span id="serial"></span><span id="redeem"></span></div>
           <button id="keep" class="main">收下礼物</button>
         </div>
       </section>
@@ -118,7 +118,7 @@
           <form id="wishbox">
             <textarea id="words" maxlength="80" aria-label="你的愿望" placeholder="希望明年的这个时候……" autocomplete="off" spellcheck="false" required></textarea>
             <p class="note" id="privacy">愿望只留在这个浏览器里，不会发给任何人。</p>
-            <button class="main" id="send" type="submit">让愿望飞上天 <span aria-hidden="true">✦</span></button>
+            <button class="main" id="send" type="submit"><span id="send-label">让愿望飞上天</span> <span aria-hidden="true">✦</span></button>
             <button id="erase" type="button" hidden>删除我的愿望</button>
           </form>
         </div>

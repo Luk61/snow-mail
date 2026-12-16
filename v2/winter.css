@@ -1,5 +1,5 @@
 @font-face{font-family:Post;src:url('post.woff2') format('woff2');font-display:swap}
-@font-face{font-family:Song;src:url('hans.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Song;src:url('hans.woff2?v=snow2') format('woff2');font-display:swap}
 *{box-sizing:border-box}
 html,body{background:#071525;color:#ffedc8;width:100%;height:100%;overflow:hidden}
 body,h1,h2,p{margin:0;font-weight:400}
@@ -120,11 +120,16 @@ header{position:absolute;z-index:4;justify-content:space-between;left:max(4%,env
 .forecast-lines{font-size:clamp(15px,4.4vw,18px);line-height:2.05;letter-spacing:.025em;padding:13px 0 15px;border-block:1px dashed #b99a72}
 #report .stamp{top:44px}
 #dialog .main{box-shadow:0 3px 10px #93372330,inset 0 0 0 3px #941e20,inset 0 0 0 4px #eabe7780;height:48px;font-size:16px;margin-top:22px;gap:6px;padding:0 1.6em}
-#coupon .paper{text-align:center}
-#mini{width:114px;display:block;margin:16px auto 0;filter:drop-shadow(0 5px 8px #6731144d)}
-#coupon h2{margin:.38em 0;font-size:clamp(22px,6.8vw,29px)}
+#coupon .paper{text-align:center;--ink:#9f2e29}
+#coupon[data-kind="1"] .paper{--ink:#895017}
+#coupon[data-kind="2"] .paper{--ink:#1c5b50}
+#mini{display:block;width:auto;height:clamp(86px,14vh,123px);margin:12px auto 0;animation:unwrap .48s cubic-bezier(.16,.84,.34,1.24)}
+@keyframes unwrap{from{opacity:0;transform:translateY(8px) rotate(-6deg) scale(.72)}to{opacity:1;transform:none}}
+#coupon h2{margin:.34em 0 .42em;font-size:clamp(22px,6.8vw,29px);color:var(--ink)}
 #coupon-copy{white-space:pre-line;line-height:2}
-.perforation{margin:24px 0 16px;border-bottom:2px dashed #b08558a6}
+.perforation{position:relative;margin:23px 0 16px;border-bottom:1px dashed #b08558}
+.perforation:before{content:"✦";position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:0 8px;background:#fdf4e1;font:16px/1 Georgia,serif;color:#ab7226}
+#redeem{color:var(--ink)}
 .ticket{display:flex;justify-content:space-between;align-items:center;font:13px Song,serif;color:#915944;letter-spacing:.12em}
 #serial{font:14px Georgia,serif;letter-spacing:.1em}
 #words{background:#fffdf4b8;border:1px solid #cfb089;border-radius:5px;padding:10px 12px;resize:none;width:100%;height:128px;line-height:1.7;font:16px/1.7 'PingFang SC',sans-serif}
@@ -208,7 +213,7 @@ header{position:absolute;z-index:4;justify-content:space-between;left:max(4%,env
 }
 
 .opening .topper,.opening .still,.opening #presents{opacity:0}
-#winter[inert] #sleigh,#winter[inert] #sleigh img,#winter[inert] .sky{animation-play-state:paused}
+#winter[inert] *,#winter[inert] *:before,#winter[inert] *:after{animation-play-state:paused!important}
 @media(max-height:350px) and (orientation:landscape){
   #stage{top:46%}
   #winter{--scene:60dvh}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 112" width="180" height="112" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+  <linearGradient id="cup" x2="1" y2=".12"><stop stop-color="#c13b39"/><stop offset=".28" stop-color="#e37054"/><stop offset=".58" stop-color="#c03932"/><stop offset="1" stop-color="#891a25"/></linearGradient>
+  <linearGradient id="edge"><stop stop-color="#c48c46"/><stop offset=".42" stop-color="#ffefa2"/><stop offset="1" stop-color="#cf8931"/></linearGradient>
+  <path id="shine" d="M0-8Q1-1 6 0Q1 1 0 8Q-1 1-6 0Q-1-1 0-8" fill="#d59530"/>
+ </defs>
+ <ellipse cx="92" cy="99" rx="52" ry="5" fill="#92491b" opacity=".15"/>
+ <circle cx="90" cy="55" r="45" fill="#ebcb84" opacity=".22"/>
+ <circle cx="90" cy="55" r="49" fill="none" stroke="#d9ad5b" stroke-width=".8" stroke-dasharray="1 4"/>
+ <g transform="rotate(7 92 61)">
+  <path d="M87 42L101 6" fill="none" stroke="#b6362e" stroke-width="6"/>
+  <path d="M98 9l4 5m-7 2 4 5m-7 2 4 5" fill="none" stroke="#fff7df" stroke-width="3"/>
+  <path d="M62 31L69 95Q91 102 111 95L118 31Z" fill="url(#cup)" stroke="#8e3425" stroke-width="1.4"/>
+  <path d="M64 43Q89 48 116 43M69 89Q90 94 111 89" fill="none" stroke="url(#edge)" stroke-width="2"/>
+  <path d="M63 30L67 22Q91 18 114 22L117 30" fill="#286050" stroke="#233f38" stroke-width="1.5"/>
+  <rect x="59" y="28" width="62" height="8" rx="3" fill="#fff1c7" stroke="#966438" stroke-width="1.5"/>
+  <path d="M62 31H118" stroke="#fff" stroke-width="2.2"/>
+  <g transform="translate(90 66)" fill="none" stroke="#ffebba" stroke-width="1.35">
+   <circle r="16.5" stroke-width=".9"/>
+   <path id="axis" d="M0-12v24M-3-9l3 3 3-3M-3 9l3-3 3 3"/>
+   <use href="#axis" transform="rotate(60)"/><use href="#axis" transform="rotate(-60)"/>
+  </g>
+ </g>
+ <path d="M62 91Q43 94 33 81Q54 81 62 91M62 90Q45 82 49 64Q63 70 62 90M60 91Q77 71 82 82Q76 93 60 91" fill="#226455"/>
+ <path d="M61 93L41 84M60 89L52 70" stroke="#daa145" fill="none"/>
+ <g fill="#bd2a26" stroke="#8e2424"><circle cx="56" cy="90" r="5"/><circle cx="66" cy="87" r="5"/><circle cx="64" cy="95" r="5"/></g>
+ <path d="M54 88h1m9-3h1m-4 8h1" stroke="#ffdfa5" stroke-width="2"/>
+ <use href="#shine" x="41" y="44"/><use href="#shine" x="135" y="65"/><use href="#shine" transform="translate(127 19) scale(.62)"/>
+</svg>

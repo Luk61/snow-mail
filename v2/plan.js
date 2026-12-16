@@ -4,12 +4,12 @@
   const veil=of('veil'), dialog=of('dialog'), tree=of('tree'), music=of('music');
   const hint=of('hint'), boxes=[...document.querySelectorAll('.box')];
   const gifts=[
-    ['烦恼清零券','今日份烦恼，已打包交给雪橇。\n圣诞老人说了，单程，不退回。'],
-    ['好运无限续杯券','祝你等的车刚好来，想吃的刚好有。\n好运喝完了，明天自动续杯！'],
-    ['奶茶兑换券','下次见面，凭这张券领一杯奶茶。\n你挑口味，我来买单。']
+    ['喜茶惊喜卡1张','今日预报，局部有喜茶。\n你选口味，这杯我请！','找我领卡','tea.svg'],
+    ['圣诞大餐一顿','你挑餐厅，我来买单。\n记得给甜点留个位置！','找我约饭','feast.svg'],
+    ['许愿一次','今晚有颗流星为你加班。\n写下愿望，让它替你保管。','仅自己可见','wish.svg']
   ];
   const key='snow-mail-v2-wish';
-  let saved='',remember=true,opener,toastTimer,completed=false;
+  let saved='',remember=true,opener,toastTimer,completed=false,selected=0;
   const chime=()=>window.winterMusic?.chime();
   function toast(msg,ms=2200){
     clearTimeout(toastTimer);
@@ -59,27 +59,40 @@
   });
   boxes.forEach((box,i)=>{
     box.onclick=()=>{
-      const [title,words]=gifts[i];
+      selected=i;
+      const [title,words,note,art]=gifts[i];
+      of('coupon').dataset.kind=i;
       of('coupon-title').textContent=title;of('coupon-copy').textContent=words;
       of('serial').textContent='NO. 1225-0'+(i+1);
-      of('mini').src=box.firstElementChild.src;
+      of('redeem').textContent=note;
+      of('mini').src=art;
+      of('keep').textContent=i===2?(saved?'查看我的愿望':'去许愿'):'收下礼物';
       box.classList.add('taken');box.setAttribute('aria-label','查看'+title);
       show('coupon',box);
     };
   });
-  of('keep').onclick=()=>{close();chime()};
+  of('keep').onclick=()=>{
+    if(selected===2)return writeWish(boxes[2]);
+    const box=boxes[selected];
+    close();chime();
+    const r=box.getBoundingClientRect();
+    scene.sparkle(r.left+r.width/2,r.top+r.height/3);
+  };
   of('forecast').onclick=e=>show('report',e.currentTarget);
   of('apply').onclick=()=>{
     close();chime();completed=true;
     scene.flip(true,true);
     toast('申请通过！这场雪，送给你。',2800);
   };
-  of('wish').onclick=e=>{
+  function writeWish(source){
     of('words').value=saved;
     of('erase').hidden=!saved;
+    of('writing-title').textContent=saved?'我的圣诞愿望':'许一个圣诞愿望';
+    of('send-label').textContent=saved?'更新我的愿望':'让愿望飞上天';
     of('privacy').textContent=remember?'愿望只留在这个浏览器里，不会发给任何人。':'浏览器未开放存储，愿望只在当次页面保留。';
-    show('writing',e.currentTarget);
-  };
+    show('writing',source);
+  }
+  of('wish').onclick=e=>writeWish(e.currentTarget);
   of('wishbox').onsubmit=e=>{
     e.preventDefault();
     const text=of('words').value.trim();
